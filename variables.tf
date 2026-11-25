@@ -619,6 +619,11 @@ variable "loki_gateway_max_replicas" {
   default = 1
 }
 
+variable "loki_gateway_httproute_enabled" {
+  type    = bool
+  default = null
+}
+
 variable "loki_gateway_ingress_enabled" {
   default = false
 }
@@ -758,6 +763,11 @@ variable "prometheus_limits_cpu" {
 }
 
 variable "prometheus_limits_memory" {
+  default = null
+}
+
+variable "prometheus_httproute_enabled" {
+  type    = bool
   default = null
 }
 

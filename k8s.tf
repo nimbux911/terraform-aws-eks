@@ -308,7 +308,7 @@ resource "kubernetes_manifest" "envoy_internal_metrics_service_monitor" {
 }
 
 resource "kubernetes_manifest" "loki_gateway_httproute" {
-  count = var.helm_loki_enabled && var.loki_gateway_enabled && var.loki_gateway_ingress_enabled && var.k8s_envoy_internal_gateway_enabled ? 1 : 0
+  count = var.helm_loki_enabled && var.loki_gateway_enabled && coalesce(var.loki_gateway_httproute_enabled, var.loki_gateway_ingress_enabled) && var.k8s_envoy_internal_gateway_enabled ? 1 : 0
 
   manifest = {
     apiVersion = "gateway.networking.k8s.io/v1"
@@ -360,7 +360,7 @@ resource "kubernetes_manifest" "loki_gateway_httproute" {
 }
 
 resource "kubernetes_manifest" "prometheus_httproute" {
-  count = var.helm_prometheus_enabled && var.prometheus_ingress_enabled && var.k8s_envoy_internal_gateway_enabled ? 1 : 0
+  count = var.helm_prometheus_enabled && coalesce(var.prometheus_httproute_enabled, var.prometheus_ingress_enabled) && var.k8s_envoy_internal_gateway_enabled ? 1 : 0
 
   manifest = {
     apiVersion = "gateway.networking.k8s.io/v1"
