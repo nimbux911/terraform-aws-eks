@@ -59,6 +59,10 @@ The cluster must provide resource metrics, and every proxy pod container must
 have a CPU request. Envoy Gateway v1.7.1 provides CPU requests for the default
 Envoy and shutdown-manager containers.
 
+### External Gateway HTTP headers
+
+Set `envoy_gateway_drop_underscore_headers = true` to drop individual headers whose names contain underscores on the external Gateway's `http` listener. The policy is disabled by default.
+
 ### Envoy Proxy resource requests and limits
 
 Use `envoy_gateway_proxy_resources` and `envoy_internal_gateway_proxy_resources`

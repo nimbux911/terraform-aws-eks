@@ -156,6 +156,17 @@ resource "kubernetes_manifest" "envoy_gateway" {
   ]
 }
 
+resource "kubernetes_manifest" "envoy_gateway_drop_underscore_headers" {
+  count = var.k8s_envoy_gateway_enabled && var.envoy_gateway_drop_underscore_headers ? 1 : 0
+
+  manifest = yamldecode(templatefile("${path.module}/k8s-manifests/envoy-drop-underscore-headers.yaml.tpl", {
+    gateway_name = var.envoy_gateway_name
+    namespace    = var.envoy_gateway_namespace
+  }))
+
+  depends_on = [kubernetes_manifest.envoy_gateway]
+}
+
 resource "kubernetes_manifest" "envoy_internal_gatewayclass" {
   count = var.k8s_envoy_internal_gateway_enabled ? 1 : 0
 

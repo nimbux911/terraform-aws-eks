@@ -339,6 +339,12 @@ variable "envoy_internal_gatewayclass_name" {
   default = "envoy-internal"
 }
 
+variable "envoy_gateway_drop_underscore_headers" {
+  description = "Drop headers with underscores on the external Envoy Gateway HTTP listener."
+  type        = bool
+  default     = false
+}
+
 variable "envoy_gateway_name" {
   default = "envoy-external"
 }
