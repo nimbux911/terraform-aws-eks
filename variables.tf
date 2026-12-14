@@ -620,8 +620,9 @@ variable "loki_gateway_max_replicas" {
 }
 
 variable "loki_gateway_httproute_enabled" {
-  type    = bool
-  default = null
+  description = "Whether to create the Loki HTTPRoute on the internal Envoy Gateway. When null, follows loki_gateway_ingress_enabled."
+  type        = bool
+  default     = null
 }
 
 variable "loki_gateway_ingress_enabled" {
@@ -767,8 +768,9 @@ variable "prometheus_limits_memory" {
 }
 
 variable "prometheus_httproute_enabled" {
-  type    = bool
-  default = null
+  description = "Whether to create the Prometheus HTTPRoute on the internal Envoy Gateway. When null, follows prometheus_ingress_enabled."
+  type        = bool
+  default     = null
 }
 
 variable "prometheus_ingress_enabled" {
