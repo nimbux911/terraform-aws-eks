@@ -89,6 +89,24 @@ Changing these resources updates the pod template and triggers a rolling
 deployment update. Check available capacity, readiness, graceful shutdown,
 and the deployment's rolling update strategy before applying to live traffic.
 
+### Monitoring HTTPRoutes and legacy Ingresses
+
+With the internal Envoy Gateway and the corresponding monitoring service
+enabled, use `loki_gateway_httproute_enabled` or `prometheus_httproute_enabled`
+to manage each `HTTPRoute` independently of its chart's Kubernetes Ingress.
+Both inputs default to `null`, which follows the corresponding Ingress flag
+and preserves existing behavior.
+
+For example, to keep Loki on Envoy while leaving its legacy Ingress disabled:
+
+```hcl
+loki_gateway_ingress_enabled   = false
+loki_gateway_httproute_enabled = true
+```
+
+Use `prometheus_ingress_enabled` and `prometheus_httproute_enabled` the same way
+for Prometheus. Both routes reuse their existing Ingress hostname inputs.
+
 ### Prometheus scrape filters
 
 Use `prometheus_metric_drop_regexes` to discard samples by metric name before
